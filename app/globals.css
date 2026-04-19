@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --color-primary: #10b981;
+  --color-secondary: #14532d;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fcfcfc;
+  --foreground: #000000;
+  --border: #000000;
+  --accent: #14532d;
+  --warning: #78350f;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Neo-Brutalist Base Classes */
+@layer components {
+  .neo-bordered {
+    @apply border-2 border-black shadow-none rounded-none;
+  }
+
+  .neo-box {
+    @apply border-2 border-black rounded-none bg-white p-6;
+  }
+
+  .neo-btn {
+    @apply border-2 border-black rounded-none bg-white px-6 py-3 font-black uppercase tracking-widest transition-all cursor-pointer hover:bg-black hover:text-white active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+
+  .neo-btn-outline {
+    @apply border-2 border-black rounded-none bg-white px-6 py-3 font-black uppercase tracking-widest transition-all cursor-pointer hover:bg-slate-50 hover:text-black active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+
+  .neo-heading {
+    @apply font-black uppercase tracking-tighter leading-none;
+  }
+
+  .neo-mono {
+    @apply font-mono font-bold tracking-tighter tabular-nums;
+  }
+
+  .neo-card-hover {
+    @apply transition-transform hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)];
+  }
+
+  /* Universal Input Standard */
+  .neo-input {
+    @apply w-full border-2 border-black h-12 px-4 font-mono font-bold tracking-tighter tabular-nums uppercase placeholder:opacity-40 focus:bg-emerald-50 focus:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all outline-none appearance-none rounded-none;
+  }
+}
+
+/* Autofill Reset (Nuclear Option for UI consistency) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: black !important;
+}
+
+/* Print Overrides */
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+
+  /* Prevent boxes from cutting across pages */
+  .border-2, 
+  .border-4, 
+  section, 
+  article, 
+  details,
+  .neo-box,
+  [class*="ActionCard"],
+  [class*="ResultsSummary"],
+  [class*="ImpactCard"],
+  .action-card,
+  .results-summary,
+  button:not(.print-only) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Force background colors for bars and buttons */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 }
