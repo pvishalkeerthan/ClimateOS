@@ -30,7 +30,7 @@ All emissions are computed with fixed factors before the AI ever sees the data.
 - **Explainability:** Every number has a traceable, non-stochastic source.
 - **Math Safety:** Gemini never performs arithmetic; it only reasons about the results.
 
-### Layer 2: Gemini 1.5 Flash (Reasoning Engine)
+### Layer 2: Gemini 2.0 Flash (Reasoning Engine)
 Gemini receives the computed data and performs four specific high-level tasks:
 1. **Ranking:** Selects top actions by impact-to-effort ratio.
 2. **Constraint Filtering:** Removes options outside the user’s budget or time window.
