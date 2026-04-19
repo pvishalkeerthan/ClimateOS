@@ -1,6 +1,3 @@
-![ClimateOS Banner](./public/banner.png)
-
-
 # ClimateOS — A Decision Engine, Not a Tracker
 
 > "Climate tools don't have a data problem. They have a decision problem."
